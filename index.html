@@ -22,7 +22,7 @@
         "name": "Frank Berger",
         "url": "https://foppel.de/",
         "email": "me@foppel.de",
-        "image": "https://foppel.de/images/hero.jpg",
+        "image": "https://foppel.de/images/frank-portrait.jpg",
         "jobTitle": "CTO, B-Factor GmbH / Lead Developer, Sudhaus7",
         "worksFor": { "@type": "Organization", "name": "B-Factor GmbH" },
         "address": { "@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE" },
@@ -88,6 +88,8 @@
         .lead { font-size: 1.15rem; color: #cbd5e1; }
         .hero img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); display: block; }
 
+        .hero-id { display: flex; align-items: center; gap: 16px; }
+        .hero-id img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--line); flex: none; }
         .hero-fig { margin: 0; }
         .hero-fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; }
 
@@ -179,7 +181,10 @@
 <header class="hero" id="top">
     <div class="wrap">
         <div>
-            <div class="eyebrow">Speaker · AI · PHP · TYPO3</div>
+            <div class="hero-id">
+                <img src="images/frank-portrait.jpg" width="88" height="88" alt="Portrait of Frank Berger">
+                <div class="eyebrow">Speaker · AI · PHP · TYPO3</div>
+            </div>
             <h1>Frank Berger</h1>
             <p class="lead">
                 Practical talks on <strong>AI in PHP</strong>, performance, security and real-time systems,
@@ -366,7 +371,7 @@
 
     <section id="bio">
         <h2>Bio</h2>
-        <p class="sub">Feel free to copy these for your event page.</p>
+        <p class="sub">Feel free to copy these for your event page. Portrait photos for download: <a href="images/frank-berger-portrait.jpg" download>color</a> (1856 × 2784 px) · <a href="images/frank-berger-portrait-bw.jpg" download>black &amp; white</a> (2400 × 3600 px).</p>
         <div class="grid two">
             <div class="card">
                 <h3>Short (about 50 words)</h3>
