@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frank Berger – Sprecher zu AI, PHP &amp; TYPO3</title>
+    <meta name="description" content="Frank Berger ist Entwickler aus Stuttgart und Konferenzsprecher zu AI in PHP, Performance, Security und TYPO3. Vorträge bei IPC München &amp; Berlin, ConFoo Montreal, PHPCon Poland, PHP Serbia, phpday Verona und T3DD.">
+    <link rel="canonical" href="https://foppel.de/de/">
+    <link rel="alternate" hreflang="de" href="https://foppel.de/de/">
+    <link rel="alternate" hreflang="en" href="https://foppel.de/">
+    <link rel="alternate" hreflang="x-default" href="https://foppel.de/">
+    <link rel="me" href="https://phpc.social/@foppel">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Frank Berger – Sprecher zu AI, PHP &amp; TYPO3">
+    <meta property="og:description" content="Praxisnahe Vorträge zu AI in PHP, Performance, Security und TYPO3. IPC, ConFoo, PHPCon Poland, PHP Serbia, T3DD.">
+    <meta property="og:url" content="https://foppel.de/de/">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://foppel.de/images/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Frank Berger",
+        "url": "https://foppel.de/de/",
+        "inLanguage": "de",
+        "email": "me@foppel.de",
+        "image": "https://foppel.de/images/frank-portrait.jpg",
+        "jobTitle": "CTO, B-Factor GmbH / Lead Developer, Sudhaus7",
+        "worksFor": { "@type": "Organization", "name": "B-Factor GmbH" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE" },
+        "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "TYPO3 Certified Developer" },
+        "knowsAbout": ["PHP", "TYPO3", "Artificial Intelligence", "Embeddings", "Performance", "Web Security"],
+        "sameAs": [
+            "https://github.com/foppelfb",
+            "https://phpc.social/@foppel",
+            "https://my.typo3.org/u/foppelfb",
+            "https://www.linkedin.com/in/frank-berger-6bb04b9/",
+            "https://sessionize.com/frank-berger/",
+            "https://confoo.ca/en/speaker/frank-berger",
+            "https://phpconference.com/speaker/frank-berger/"
+        ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --bg-2: #111a2e;
+            --card: rgba(255, 255, 255, 0.05);
+            --line: rgba(255, 255, 255, 0.10);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #a78bfa;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(160deg, var(--bg), var(--bg-2)) fixed;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* top bar */
+        nav {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(11, 18, 32, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+        nav .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+        nav .brand { font-weight: 600; color: var(--text); margin-right: auto; }
+        nav a { font-size: 0.95rem; color: var(--muted); }
+        nav a:hover { color: var(--text); text-decoration: none; }
+
+        /* hero */
+        .hero { padding: 64px 0 40px; }
+        .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+        .eyebrow { color: var(--accent); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+        h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.1; margin: 10px 0 14px; }
+        .lead { font-size: 1.15rem; color: #cbd5e1; }
+        .hero img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.45); display: block; }
+
+        .hero-id { display: flex; align-items: center; gap: 16px; }
+        .hero-id img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid var(--line); flex: none; }
+        .hero-fig { margin: 0; }
+        .hero-fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; }
+
+        .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .btn {
+            display: inline-block; padding: 11px 20px; border-radius: 10px;
+            border: 1px solid var(--line); color: var(--text); font-weight: 500;
+        }
+        .btn:hover { text-decoration: none; border-color: var(--accent); }
+        .btn.primary { background: var(--accent); color: #06202e; border-color: var(--accent); }
+        .btn.primary:hover { filter: brightness(1.08); }
+
+        .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; color: var(--muted); font-size: .95rem; }
+        .stats strong { color: var(--text); font-size: 1.4rem; display: block; line-height: 1.2; }
+
+        /* sections */
+        section { padding: 48px 0 8px; }
+        h2 { font-size: 1.7rem; margin: 0 0 6px; }
+        h2::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 10px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; }
+        .sub { color: var(--muted); margin: 14px 0 22px; }
+
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+        .grid { display: grid; gap: 18px; }
+        .grid.two { grid-template-columns: repeat(2, 1fr); }
+        .grid.three { grid-template-columns: repeat(3, 1fr); }
+
+        .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+        .card p { margin: 0 0 10px; color: #cbd5e1; }
+        .card p:last-child { margin-bottom: 0; }
+
+        .tag {
+            display: inline-block; font-size: .75rem; padding: 2px 9px; border-radius: 99px;
+            border: 1px solid var(--line); color: var(--muted); margin: 0 6px 6px 0;
+        }
+        .tag.accent { color: var(--accent); border-color: rgba(56,189,248,.4); }
+
+        .talk .meta { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+
+        /* timeline */
+        .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+        .timeline li { position: relative; padding: 0 0 18px 24px; }
+        .timeline li::before {
+            content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
+        }
+        .timeline .when { color: var(--accent); font-weight: 600; font-size: .9rem; }
+        .timeline .what { color: var(--text); }
+        .timeline .what span { color: var(--muted); }
+
+        /* gallery */
+        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+        .gallery figure { margin: 0; }
+        .gallery figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+        blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent-2); color: #cbd5e1; }
+
+        .bio-box { white-space: pre-line; }
+        .copy-note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+
+        .why-foppel { max-width: 640px; margin: 0 0 18px; color: var(--muted); }
+        .why-foppel strong { color: var(--text); font-weight: 600; }
+        footer { margin: 70px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: #64748b; font-size: .9rem; }
+        footer a { color: var(--muted); }
+
+        @media (max-width: 800px) {
+            .hero .wrap { grid-template-columns: 1fr; }
+            .grid.two, .grid.three, .gallery { grid-template-columns: 1fr; }
+            nav .brand { width: 100%; }
+        }
+        @media (min-width: 801px) and (max-width: 960px) {
+            .grid.three, .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="wrap">
+        <a class="brand" href="#top">Frank Berger</a>
+        <a href="#talks">Vorträge</a>
+        <a href="#topics">Themen</a>
+        <a href="#stages">Auftritte</a>
+        <a href="#bio">Bio</a>
+        <a href="#invite">Einladen</a>
+        <a href="/" hreflang="en" lang="en" title="Switch to English">English</a>
+    </div>
+</nav>
+
+<header class="hero" id="top">
+    <div class="wrap">
+        <div>
+            <div class="hero-id">
+                <img src="/images/frank-portrait.jpg" width="88" height="88" alt="Porträt von Frank Berger">
+                <div class="eyebrow">Speaker · AI · PHP · TYPO3</div>
+            </div>
+            <h1>Frank Berger</h1>
+            <p class="lead">
+                Praxisnahe Vorträge zu <strong>AI in PHP</strong>, Performance, Security und Real-time-Systemen,
+                von jemandem, der seit 1996 Webanwendungen baut und die Live-Demo immer noch liebt.
+            </p>
+            <div class="cta">
+                <a class="btn primary" href="#talks">Vorträge ansehen</a>
+                <a class="btn" href="#invite">Als Sprecher einladen</a>
+                <a class="btn" href="https://sessionize.com/frank-berger/">Sessionize</a>
+            </div>
+            <div class="stats">
+                <div><strong>5</strong>Länder auf der Bühne</div>
+                <div><strong>4</strong>IPC-Ausgaben</div>
+                <div><strong>1996</strong>entwickle seit</div>
+                <div><strong>TYPO3</strong>Certified Developer</div>
+            </div>
+        </div>
+        <figure class="hero-fig">
+            <img src="/images/hero.jpg" width="1400" height="1050"
+                 alt="Frank Berger bei seinem Vortrag auf den TYPO3 Developer Days 2025 in Karlsruhe">
+            <figcaption>T3DD 2025 · Foto: Markus Luigs/TYPO3</figcaption>
+        </figure>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section id="talks">
+        <h2>Vorträge</h2>
+        <p class="sub">Viel Live-Coding, auf Deutsch oder Englisch. Slides, Code und Details gibt es auf der <a href="https://code711.de/talks">code711-Talk-Seite</a>.</p>
+
+        <div class="grid two">
+            <article class="card talk">
+                <span class="tag accent">AI</span><span class="tag">PHP</span><span class="tag">TYPO3</span>
+                <h3>Running AI models inside PHP</h3>
+                <p>PHP holt beim Machine Learning gegenüber Python auf. Echte AI-Modelle laufen direkt im PHP-Stack, über ONNX und PHP FFI, inklusive Text-to-Speech-Demo.</p>
+                <div class="meta">T3DD 2026 · <a href="https://code711.de/talks/running-ai-models-inside-php">Details</a> · <a href="https://github.com/codeseveneleven/talk-run-ai-models-in-php">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">AI</span><span class="tag">PHP</span>
+                <h3>Let's build an AI-driven contextual search – in PHP</h3>
+                <p>Eine Datenbank so indexieren, dass sie nach Intent statt nach Keywords durchsucht werden kann: eine Einführung in Embeddings, dann Daten indexieren, Queries bauen und die Seite durchsuchen. In der TYPO3-Variante wird eine TYPO3-Datenbank indexiert.</p>
+                <div class="meta">IPC Munich 2025 · IPC Berlin 2026 · <a href="https://code711.de/talks/lets-build-an-ai-driven-search-on-our-website">Details</a> · <a href="https://github.com/codeseveneleven/talk-embeddings-search">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">AI</span><span class="tag">PHP</span>
+                <h3>Embeddings – the lesser-known hero of AI</h3>
+                <p>Embeddings sind Vektoren in einem mehrdimensionalen Raum, die die semantische und kontextuelle Bedeutung von Wörtern, Sätzen oder ganzen Texten abbilden. Warum sie so viel moderne AI antreiben und wie man sie in eigenen PHP-Anwendungen nutzt.</p>
+                <div class="meta">IPC Munich 2024 · PHP Serbia 2024 · <a href="https://code711.de/talks/embeddings-the-lesser-known-hero-of-ai">Details</a> · <a href="https://github.com/codeseveneleven/talk-embeddings">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">Security</span><span class="tag">PHP</span>
+                <h3>Practical intro to encryption in PHP</h3>
+                <p>Grundwissen zu Encryption und wie man Daten in PHP mit Public und Private Keys ver- und entschlüsselt, mit Live-Code zum Mitmachen.</p>
+                <div class="meta">ConFoo Montreal 2024 · <a href="https://code711.de/talks/practical-introduction-to-encryption-in-php">Details</a> · <a href="https://github.com/codeseveneleven/talk-intro-to-encryption">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">Real-time</span><span class="tag">PHP</span><span class="tag">JavaScript</span>
+                <h3>Introduction to ReactPHP and WebSockets</h3>
+                <p>Ein einfacher Chat-Client, live in Vanilla JavaScript gebaut, mit ReactPHP als Server: die Konzepte hinter WebSockets und wie man das Ganze auf einem Webserver betreibt.</p>
+                <div class="meta">T3DD 2022 · IPC Munich 2023 · ConFoo Montreal 2024 · PHP Serbia 2024 · PHPCon Poland 2024 · phpday Verona 2025 · <a href="https://code711.de/fileadmin/user_upload/Talks/websockets/index.html">Slides</a> · <a href="https://github.com/codeseveneleven/talk-websockets">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">Automation</span><span class="tag">PHP</span>
+                <h3>Fun with the GitLab API and PHP</h3>
+                <p>Die GitLab-API aus PHP nutzen, um Datei- und Versionsverwaltung zu automatisieren, ganz ohne zusätzliche Tools.</p>
+                <div class="meta">IPC Munich 2025 · <a href="https://code711.de/talks/fun-with-the-gitlab-api">Details</a> · <a href="https://github.com/codeseveneleven/talk-fun-with-gitlab-api">Slides &amp; Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">Performance</span><span class="tag">TYPO3</span>
+                <h3>Tuning NGINX, or how to make your website faster</h3>
+                <p>NGINX als Alternative zu Varnish, direkt einsatzbereit, mit den dynamischen Teilen aus TYPO3, mit Live-Beispielen und Metrics.</p>
+                <div class="meta">T3DD 2022 · <a href="https://code711.de/talks/tuning-the-nginx">Details</a> · <a href="https://github.com/foppelfb/nginx-talk">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">TYPO3</span><span class="tag">Extbase</span><span class="tag">Workshop</span>
+                <h3>Make the caching framework work for you (and your extensions)</h3>
+                <p>Live-Coding für Einsteiger und Fortgeschrittene in der Extension-Entwicklung. Das TYPO3-Caching-Framework ist ein unterschätzter und oft übersehener Teil der Extension-Entwicklung.</p>
+                <div class="meta">T3DD 2019 (Workshop) · T3DD 2022 · <a href="https://code711.de/talks/make-the-caching-framework-work-for-you">Details</a> · <a href="https://github.com/foppelfb/workshop/">Code</a> · <a href="https://speakerdeck.com/foppelfb/typo3-workshop-at-t3dd19-make-the-cache-work-for-you">T3DD19-Slides</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">TYPO3</span>
+                <h3>Enhance your TCA: write your own renderTypes</h3>
+                <p>Eine Live-Coding-Session zu eigenen TCA-renderTypes für Backend-Formulare, für Daten, die eine etwas andere Bedienoberfläche brauchen. Ihre Redakteure werden es Ihnen danken.</p>
+                <div class="meta">2023 · <a href="https://code711.de/talks/enhance-your-tca-how-to-write-your-own-rendertypes">Details</a> · <a href="https://github.com/codeseveneleven/talk-rendertypes">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">TYPO3</span><span class="tag">CLI</span>
+                <h3>Write your own CLI tools for TYPO3</h3>
+                <p>TYPO3- und Symfony-Console-Commands bauen, um Bulk Updates auszuführen, Long-running Tasks anzulegen oder Recurring Tasks zu planen.</p>
+                <div class="meta">2023 · <a href="https://code711.de/talks/write-your-own-cli-tools-for-typo3">Details</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">TYPO3</span>
+                <h3>Housekeeping with the Dashboard</h3>
+                <p>Mit zwei Extensions nachverfolgen, welche TYPO3-Versionen die eigenen Projekte nutzen und ob sie aktuell sind, und den Status im TYPO3-Dashboard anzeigen.</p>
+                <div class="meta">TYPO3 Camp Mitteldeutschland 2023 · <a href="https://code711.de/talks/housekeeping-with-typo3-dashboard">Details</a> · <a href="https://github.com/codeseveneleven/code711-housekeeping">Code</a></div>
+            </article>
+
+            <article class="card talk">
+                <span class="tag accent">TYPO3</span>
+                <h3>Hello TYPO3</h3>
+                <p>Eine Einführung in TYPO3, das PHP-Web-CMS, für Entwickler, die neu dabei sind.</p>
+                <div class="meta"><a href="https://sessionize.com/s/frank-berger/hello-typo3/83475">Sessionize</a></div>
+            </article>
+        </div>
+    </section>
+
+    <section id="topics">
+        <h2>Themen, über die ich spreche</h2>
+        <p class="sub">Vortragsideen und Formate passe ich gern an Publikum und Zeitslot an.</p>
+        <div class="grid three">
+            <div class="card">
+                <h3>AI in PHP</h3>
+                <p>Embeddings, semantische Suche und wie AI-Features ohne Neuentwicklung in bestehende PHP- und TYPO3-Projekte kommen.</p>
+            </div>
+            <div class="card">
+                <h3>Performance und Hosting</h3>
+                <p>Caching, NGINX, Scaling und die unspektakulären Infrastruktur-Entscheidungen, die Websites schnell machen.</p>
+            </div>
+            <div class="card">
+                <h3>Security und Integration</h3>
+                <p>Encryption in PHP, API-Automation und die Anbindung von Systemen, die nie dafür gedacht waren, miteinander zu sprechen.</p>
+            </div>
+            <div class="card">
+                <h3>TYPO3</h3>
+                <p>Als TYPO3 Certified Developer: CMS-Architektur, Extensions und Community-Arbeit, von den ersten Schritten bis zu den harten Problemen.</p>
+            </div>
+            <div class="card">
+                <h3>Real-time PHP</h3>
+                <p>Asynchrones PHP mit ReactPHP und WebSockets.</p>
+            </div>
+            <div class="card">
+                <h3>Workshops und Barcamp-Sessions</h3>
+                <p>Praxis-Workshops, Lightning Talks und spontane Barcamp-Sessions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="stages">
+        <h2>Auf der Bühne</h2>
+        <p class="sub">Ausgewählte Konferenzen.</p>
+        <ul class="timeline">
+            <li><div class="when">2026</div><div class="what">TYPO3 Developer Days, Karlsruhe <span>· Running AI models inside PHP</span></div></li>
+            <li><div class="when">2026</div><div class="what">IPC Berlin <span>· AI-driven contextual search</span></div></li>
+            <li><div class="when">2025</div><div class="what">phpday, Verona <span>· ReactPHP &amp; WebSockets</span></div></li>
+            <li><div class="when">2025</div><div class="what">IPC München <span>· Contextual search, GitLab API</span></div></li>
+            <li><div class="when">2025</div><div class="what">TYPO3 Developer Days, Karlsruhe</div></li>
+            <li><div class="when">2024</div><div class="what">PHPCon Poland <span>· ReactPHP &amp; WebSockets</span></div></li>
+            <li><div class="when">2024</div><div class="what">PHP Serbia <span>· ReactPHP &amp; WebSockets, Embeddings</span></div></li>
+            <li><div class="when">2024</div><div class="what">ConFoo Montreal <span>· Encryption in PHP, ReactPHP &amp; WebSockets</span></div></li>
+            <li><div class="when">2024</div><div class="what">IPC München <span>· Embeddings</span></div></li>
+            <li><div class="when">2023</div><div class="what">IPC München <span>· ReactPHP &amp; WebSockets</span></div></li>
+            <li><div class="when">2023</div><div class="what">TYPO3 Camp Mitteldeutschland <span>· Housekeeping with the Dashboard</span></div></li>
+            <li><div class="when">2022</div><div class="what">TYPO3 Developer Days, Karlsruhe <span>· WebSockets, NGINX, caching framework</span></div></li>
+            <li><div class="when">2018 – heute</div><div class="what">TYPO3 Barcamps <span>· regelmäßiger Teilnehmer und Session-Host</span></div></li>
+        </ul>
+
+        <div class="gallery" style="margin-top: 30px;">
+            <figure>
+                <img src="/images/t3dd25-1.jpg" loading="lazy" width="1000" height="750" alt="Frank Berger bei seinem Vortrag auf der T3DD25">
+                <figcaption>T3DD 2025, Karlsruhe · Foto: Markus Luigs/TYPO3</figcaption>
+            </figure>
+            <figure>
+                <img src="/images/t3dd26-1.jpg" loading="lazy" width="1000" height="750" alt="Frank Berger bei seinem Vortrag auf den TYPO3 Developer Days 2026">
+                <figcaption>T3DD 2026, Karlsruhe · Foto: Markus Luigs/TYPO3</figcaption>
+            </figure>
+            <figure>
+                <img src="/images/serbia-1.jpg" loading="lazy" width="1000" height="666" alt="Frank Berger auf der Bühne der PHP Serbia 2024">
+                <figcaption>PHP Serbia 2024</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section id="bio">
+        <h2>Bio</h2>
+        <p class="sub">Gern für Ihre Veranstaltungsseite übernehmen. Porträtfotos zum Download: <a href="/images/frank-berger-portrait.jpg" download>Farbe</a> (1856 × 2784 px) · <a href="/images/frank-berger-portrait-bw.jpg" download>Schwarzweiß</a> (2400 × 3600 px).</p>
+        <div class="grid two">
+            <div class="card">
+                <h3>Kurz (etwa 50 Wörter)</h3>
+                <p class="bio-box">Frank Berger ist CTO der B-Factor GmbH und Lead Developer bei Sudhaus7 in Stuttgart. Der TYPO3 Certified Developer hat einen Unix-Sysadmin-Hintergrund und entwickelt seit 1996 Software. Er spricht über AI in PHP, Performance, Security und TYPO3 und war u. a. bei IPC, ConFoo, PHPCon Poland, PHP Serbia, phpday Verona und T3DD zu Gast.</p>
+            </div>
+            <div class="card">
+                <h3>Lang</h3>
+                <p class="bio-box">Frank Berger ist CTO der B-Factor GmbH und Lead Developer bei Sudhaus7, einer Agentur mitten in Stuttgart. 1996 begann er bei Hewlett-Packard Deutschland als System Administrator und integrierte Legacy-Systeme in das damals neue World Wide Web. Seit 2000 arbeitet er als Vollzeit-Entwickler.
+
+Frank beschäftigt sich häufig mit Performance, Hosting und System Integration. Mit seiner Anpacker-Mentalität kommt er Problemen auf den Grund und findet auch für ungewöhnliche Fälle Lösungen, innerhalb und außerhalb der TYPO3- und PHP-Welt.
+
+Gemeinsam mit Sudhaus7, B-Factor und 12bis3 ist er Teil von code711, einem Agenturnetzwerk für PHP und TYPO3 in Stuttgart. Als TYPO3 Certified Developer, aktiver TYPO3-Contributor und Open-Source-Maintainer spricht er auf internationalen Konferenzen, darunter die International PHP Conference in München und Berlin, ConFoo Montreal, PHPCon Poland, PHP Serbia, phpday Verona und die TYPO3 Developer Days, und nimmt an TYPO3-Barcamps teil. Im Netz ist er als „foppel“ bekannt.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="invite">
+        <h2>Als Sprecher einladen</h2>
+        <div class="card" style="margin-top: 20px;">
+            <p>Ich spreche gern auf Konferenzen, Meetups, Barcamps und Firmenveranstaltungen und halte Workshops. Erzählen Sie mir von Ihrem Publikum, dem Format und dem Termin, dann schlage ich einen passenden Vortrag vor.</p>
+            <div class="cta">
+                <a class="btn primary" href="mailto:me@foppel.de">me@foppel.de</a>
+                <a class="btn" href="https://www.linkedin.com/in/frank-berger-6bb04b9/">LinkedIn</a>
+                <a class="btn" href="https://sessionize.com/frank-berger/">Sessionize-Profil</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="elsewhere">
+        <h2>Weitere Profile</h2>
+        <div class="grid three" style="margin-top: 20px;">
+            <a class="card" rel="me" href="https://phpc.social/@foppel"><h3>Mastodon</h3><p>@foppel@phpc.social</p></a>
+            <a class="card" href="https://github.com/foppelfb"><h3>GitHub</h3><p>Open Source und Experimente</p></a>
+            <a class="card" href="https://code711.de/"><h3>code711</h3><p>Vorträge, Tutorials und Extensions aus unserem Agenturnetzwerk</p></a>
+            <a class="card" href="https://my.typo3.org/u/foppelfb"><h3>TYPO3-Profil</h3><p>Community-Beiträge</p></a>
+            <a class="card" href="https://www.linkedin.com/in/frank-berger-6bb04b9/"><h3>LinkedIn</h3><p>Werdegang und Kontakt</p></a>
+            <a class="card" href="https://confoo.ca/en/speaker/frank-berger"><h3>ConFoo</h3><p>Sprecherprofil</p></a>
+            <a class="card" href="https://phpconference.com/speaker/frank-berger/"><h3>IPC</h3><p>Sprecherprofil</p></a>
+            <a class="card" href="https://speakerdeck.com/foppelfb"><h3>Speaker Deck</h3><p>Slides</p></a>
+        </div>
+    </section>
+
+    <footer>
+        <p class="why-foppel"><strong>Warum „foppel“?</strong> Das war mein Nickname zu IRC-Zeiten. Alle Nicknames, die mir gefielen, waren schon vergeben, und aus Frust wurde ich „Foppel“, die Personifizierung des umgangssprachlichen Verbs <em>foppen</em>: jemanden necken.</p>
+        © Frank Berger · Stuttgart · <a href="/imprint/">Impressum</a> · <a href="/privacy/">Datenschutz</a>
+    </footer>
+</main>
+
+</body>
+</html>
